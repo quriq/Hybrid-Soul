@@ -1,10 +1,13 @@
 using UnityEngine;
+using System;
 
 public class Health : MonoBehaviour
 {
     [Header("Settings")]
     public int maxHealth;
     private int currentHealth;
+
+    public event Action OnDeath;
 
     void Start()
     {
@@ -18,6 +21,7 @@ public class Health : MonoBehaviour
         if (currentHealth <= 0)
         {
             Debug.Log("Объект умер!");
+            OnDeath?.Invoke();  
         }
     }
 }
