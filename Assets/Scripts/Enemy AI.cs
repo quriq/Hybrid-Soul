@@ -7,8 +7,8 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.5f;
 
     [Header("Attack Settings")]
-    public int damage = 5;           // Урон врага
-    public float attackCooldown = 1f; // Пауза между ударами врага
+    public int damage = 5;         
+    public float attackCooldown = 1f; 
 
     private float lastAttackTime = -10f;
 
@@ -18,11 +18,10 @@ public class EnemyAI : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, player.position);
 
-        // 1. Если игрок далеко — идем к нему
         if (distance > attackRange)
         {
             Vector3 direction = (player.position - transform.position).normalized;
-            direction.y = 0; // Чтобы враг не пытался лететь вверх/вниз
+            direction.y = 0;
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
@@ -30,16 +29,12 @@ public class EnemyAI : MonoBehaviour
                 moveSpeed * Time.deltaTime
             );
 
-            // Поворот в сторону игрока
             transform.rotation = Quaternion.LookRotation(direction);
         }
-        // 2. Если игрок близко — атакуем
         else
         {
-            // Проверяем кулдаун атаки
             if (Time.time > lastAttackTime + attackCooldown)
             {
-                // Пытаемся найти здоровье на игроке
                 Health playerHealth = player.GetComponent<Health>();
 
                 if (playerHealth != null)
@@ -48,9 +43,17 @@ public class EnemyAI : MonoBehaviour
                     Debug.Log("<color=red>Враг ударил игрока на " + damage + " урона!");
                 }
 
-                // Запоминаем время последнего удара
                 lastAttackTime = Time.time;
             }
+        }
+    }
+
+    void Start()
+    {
+        GameObject playerObject = GameObject.FindWithTag("Player");
+        if (playerObject != null)
+        {
+        player = playerObject.transform;
         }
     }
 }
