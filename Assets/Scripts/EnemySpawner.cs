@@ -20,7 +20,7 @@ public class EnemySpawner : MonoBehaviour
         for (int i = 1; i <= enemiesPerWave; i++)
         {
             Vector2 randomOffset = Random.insideUnitCircle * spawnRadius;
-            Vector3 spawnPosition = new Vector3(player.position.x + randomOffset.x, player.position.y, player.position.z + randomOffset.y);
+            Vector3 spawnPosition = new Vector3(player.position.x + randomOffset.x, 1.5f, player.position.z + randomOffset.y);
             Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
             yield return new WaitForSeconds(5f);
         }
