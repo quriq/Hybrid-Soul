@@ -577,7 +577,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 912557721657111314, guid: a4bf773b0ac15f74597e2741c116ab16, type: 3}
   spawnRadius: 10
   player: {fileID: 1918594913}
-  enemiesPerWave: 1
+  enemiesPerWave: 60
 --- !u!4 &832886522
 Transform:
   m_ObjectHideFlags: 0
